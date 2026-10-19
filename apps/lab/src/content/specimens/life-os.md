@@ -18,7 +18,8 @@ Life OS keeps your job hunt, your goals, and your daily tasks in one place, and 
 over all three. It reads your inbox to track every application you've sent, breaks long-term goals
 into tasks you can start today, and gives you a daily brief on what actually matters. It also holds
 the documents that go with all of that, and lets you find one by describing it rather than by
-remembering what you named the file.
+remembering what you named the file. There's also a grocery list, and an AI chef that writes recipes
+and walks you through cooking them.
 
 ## Why I built it
 
@@ -28,7 +29,7 @@ keeping it in sync was itself a chore. I wanted one place that did the syncing f
 
 ## What the AI actually does
 
-The AI isn't one feature bolted on the side, and it also isn't everywhere. Four server-side functions call the model. A fifth deliberately does not.
+The AI isn't one feature bolted on the side, and it also isn't everywhere. Five server-side functions call the model. A sixth deliberately does not.
 
 **Inbox scanning.** It reads incoming mail looking for several different things: an update to a job
 application, anything else that needs an action from you, a bill due, an appointment, a delivery to
@@ -68,6 +69,28 @@ rows can support. There's no table anywhere that records when a job application'
 only what it is now, so the review can say an application's gone quiet, but it can't say one moved
 to interview this week, and it doesn't pretend to know that.
 
+**Recipes and cook mode.** A Home card opens the grocery list, which has a second tab for recipes.
+You can ask for a dish in your own words, tap a chip like "quick" or "cheap", or list what's in the
+fridge and have the dish built around it. "Surprise me" was the interesting one. At temperature 0
+the model gave back the same dish every single time, because a language model is bad at being
+random. So the server rolls the cuisine and style itself and steers away from recipes you've
+already saved. Each recipe gets an emoji on a colour gradient instead of a food photo; that was
+deliberate, because I didn't want AI-generated images in the app. The servings stepper rescales
+every quantity in app code, not by asking the model again. Done that way it's instant, it's free,
+and it can't quietly change the dish. "Add to grocery list" lets you pick ingredients, and anything that's
+a staple, that you said you already have, or that's already on the list starts unticked. Allergies,
+diet and dislikes live in Settings, are read on the server, and are treated as hard rules rather
+than suggestions. The model's JSON never reaches the app raw either: a sanitizer on the server
+checks and cleans every recipe first.
+
+The chef also only talks about food. Asked "let's cook chicken, but who was the US president", it
+used to answer the president question inside the recipe tips. Now a mixed request gets cooked from
+the food part only, and one with no food in it gets back "The chef only talks food". Cook mode
+starts with a mise en place page so everything is prepped, then goes one step per page. Several
+timers can run at once and still alert with the phone locked (on the phone app, not the web). Each
+step can be read aloud, the screen stays awake, and you can ask the chef about the step you're on
+without leaving it. The last page tells you how many times you've cooked that dish.
+
 **Why OpenAI, after two free tiers.** I started on Groq's free tier, because a per-token bill would
 have killed an app I use every day before it ever became useful. Groq decommissioned the model I'd
 originally picked, Llama 3.3 70B, and every free model on the platform turned out to share the same
@@ -79,7 +102,7 @@ code change.
 
 ## The hard part
 
-Three problems, and none of them was the one I expected.
+Four problems, and none of them was the one I expected.
 
 **Postgres has two independent permission layers, and getting one right isn't enough.**
 
@@ -134,6 +157,15 @@ Fetching real bytes happens exactly once, when you open something.
 What makes this one worth remembering is that the wrong version works. It looks correct on a fast
 laptop with three test files. It only becomes a problem later, spread across other people's data
 allowances, which is the hardest kind of mistake to notice in time.
+
+**Task reminders that would have wiped the cook timers.**
+
+I found this one while adding the timers, not after. Every time a task changed, the reminder sync
+cleared every scheduled notification on the phone and rebuilt the task ones from scratch. That was
+fine while task reminders were the only notifications the app had. With cook timers in the mix,
+ticking off a task mid-recipe would have silently cancelled a running timer. The fix was to give
+each kind of notification its own range of ids, so the task sync only ever clears ids in its own
+range and leaves the timers alone.
 
 ## On privacy
 
