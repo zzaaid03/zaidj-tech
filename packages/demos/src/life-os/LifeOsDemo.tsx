@@ -7,6 +7,10 @@ import SubscriptionsScreen from './screens/SubscriptionsScreen';
 import AddFileScreen from './screens/AddFileScreen';
 import SearchScreen from './screens/SearchScreen';
 import WeeklyReviewScreen from './screens/WeeklyReviewScreen';
+import RecipesScreen from './screens/RecipesScreen';
+import RecipeScreen from './screens/RecipeScreen';
+import CookModeScreen from './screens/CookModeScreen';
+import { DEMO_RECIPE } from './recipe';
 
 export interface SuggestedTask {
   id: string;
@@ -134,6 +138,9 @@ const SCREENS = [
   { label: 'Add a file' },
   { label: 'Search' },
   { label: 'Weekly Review' },
+  { label: 'Recipes' },
+  { label: 'Recipe' },
+  { label: 'Cook mode' },
 ] as const;
 
 export default function LifeOsDemo() {
@@ -215,6 +222,8 @@ export default function LifeOsDemo() {
     },
     [goTo],
   );
+
+  const handleRecipeReady = useCallback(() => goTo(10), [goTo]);
 
   return (
     <div className="life-os-root" onKeyDown={handleKeyDown}>
@@ -299,6 +308,10 @@ export default function LifeOsDemo() {
             {screen === 6 && <AddFileScreen onAdd={handleAddFile} />}
             {screen === 7 && <SearchScreen files={files} />}
             {screen === 8 && <WeeklyReviewScreen />}
+            {screen === 9 && <RecipesScreen onRecipeReady={handleRecipeReady} />}
+            {screen === 10 && <RecipeScreen recipe={DEMO_RECIPE} onStartCooking={() => goTo(11)} />}
+            {/* Step 2 is the fry-garlic step: its 30 second timer is short enough to watch ring. */}
+            {screen === 11 && <CookModeScreen recipe={DEMO_RECIPE} stepIndex={1} />}
           </div>
         </div>
 

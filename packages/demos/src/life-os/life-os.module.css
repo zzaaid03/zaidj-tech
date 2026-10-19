@@ -558,3 +558,157 @@
   font-weight: 700;
   margin: 6px 0;
 }
+
+/* ---------- recipes screens ---------- */
+
+.recipeAskHeading {
+  color: var(--lo-text);
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 24px;
+}
+
+.recipeChip {
+  background: var(--lo-surface);
+  color: var(--lo-text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  outline: none;
+}
+
+.recipeChip:hover {
+  border-color: var(--lo-primary);
+}
+
+.recipeChip:focus-visible,
+.stepperButton:focus-visible,
+.pickerRow:focus-within {
+  outline: 2px solid var(--lo-primary);
+  outline-offset: 2px;
+}
+
+.recipeChip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.recipeBadge {
+  width: 100%;
+  height: 150px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recipeBadgeEmoji {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.recipeTitle {
+  color: var(--lo-text);
+  font-size: 20px;
+  font-weight: 800;
+  margin: 16px 0 0;
+}
+
+.stepperRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.stepperButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--lo-surface);
+  color: var(--lo-text);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.stepperButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stepperValue {
+  color: var(--lo-text);
+  font-size: 15px;
+  font-weight: 700;
+  min-width: 96px;
+  text-align: center;
+}
+
+.ingredientRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  padding: 5px 0;
+}
+
+.ingredientQty {
+  color: var(--lo-primary);
+  font-weight: 700;
+  min-width: 64px;
+}
+
+.ingredientName {
+  color: var(--lo-text);
+  flex: 1;
+}
+
+.ingredientPrep {
+  color: var(--lo-muted);
+}
+
+.pickerList {
+  margin-top: 10px;
+}
+
+.pickerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lo-text);
+  font-size: 13px;
+  padding: 5px 0;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.cookStepText {
+  color: var(--lo-text);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.timerDigits {
+  color: var(--lo-text);
+  font-size: 44px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  margin: 4px 0 0;
+}
