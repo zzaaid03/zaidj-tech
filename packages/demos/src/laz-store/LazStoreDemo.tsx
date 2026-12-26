@@ -47,7 +47,7 @@ export default function LazStoreDemo() {
             onClick={() => goTo(screen - 1)}
             disabled={screen === 0}
             aria-label="Previous screen"
-            className="rounded-sm border border-border-paper px-3 py-1.5 uppercase tracking-wide text-paper outline-none transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border-paper disabled:hover:text-paper"
+            className="rounded-sm border border-border-paper px-3 py-1.5 uppercase tracking-wide text-ink outline-none transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border-paper disabled:hover:text-ink"
           >
             &larr; Prev
           </button>
@@ -59,7 +59,7 @@ export default function LazStoreDemo() {
             onClick={() => goTo(screen + 1)}
             disabled={screen === SCREENS.length - 1}
             aria-label="Next screen"
-            className="rounded-sm border border-border-paper px-3 py-1.5 uppercase tracking-wide text-paper outline-none transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border-paper disabled:hover:text-paper"
+            className="rounded-sm border border-border-paper px-3 py-1.5 uppercase tracking-wide text-ink outline-none transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border-paper disabled:hover:text-ink"
           >
             Next &rarr;
           </button>

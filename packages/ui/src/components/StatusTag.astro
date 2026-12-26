@@ -5,33 +5,23 @@ export interface Props {
 
 const { status } = Astro.props;
 
+/* The dot shape carries the status, so it does not rely on color. */
 const VARIANTS = {
-  shipped: {
-    label: 'SHIPPED',
-    tag: 'border-border-paper text-ink/70',
-    dot: 'bg-ink/50',
-  },
-  'in-lab': {
-    label: 'IN THE LAB',
-    tag: 'border-accent/40 text-accent',
-    dot: 'bg-accent',
-  },
-  pending: {
-    label: 'PENDING',
-    tag: 'border-muted/40 text-muted',
-    dot: 'bg-muted',
-  },
+  shipped: { label: 'Shipped', dot: 'border-ink bg-ink' },
+  'in-lab': { label: 'In the lab', dot: 'border-ink half' },
+  pending: { label: 'Pending', dot: 'border-ink' },
 } as const;
 
-const { label, tag, dot } = VARIANTS[status];
+const { label, dot } = VARIANTS[status];
 ---
 
-<span
-  class:list={[
-    'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-xs tracking-wider uppercase',
-    tag,
-  ]}
->
-  <span class:list={['h-1.5 w-1.5 rounded-full', dot]} aria-hidden="true"></span>
+<span class="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+  <span class:list={['h-2.5 w-2.5 rounded-full border-2', dot]} aria-hidden="true"></span>
   {label}
 </span>
+
+<style>
+  .half {
+    background: linear-gradient(to right, var(--color-ink) 50%, transparent 50%);
+  }
+</style>

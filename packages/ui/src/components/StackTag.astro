@@ -6,8 +6,6 @@ export interface Props {
 const { label } = Astro.props;
 ---
 
-<span
-  class="inline-flex items-center rounded-sm border border-border-paper px-2 py-0.5 font-mono text-xs text-ink/70"
->
+<span class="inline-flex items-center rounded-full border border-border bg-paper px-3 py-1 text-sm font-medium text-ink">
   {label}
 </span>

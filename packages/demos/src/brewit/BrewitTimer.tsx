@@ -265,7 +265,7 @@ export default function BrewitTimer({ recipe, onHide }: BrewitTimerProps) {
           <button
             type="button"
             onClick={pause}
-            className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-ink outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-on-accent outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Pause
           </button>
@@ -273,7 +273,7 @@ export default function BrewitTimer({ recipe, onHide }: BrewitTimerProps) {
           <button
             type="button"
             onClick={start}
-            className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-ink outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-on-accent outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {elapsedSeconds > 0 ? 'Resume' : 'Start'}
           </button>

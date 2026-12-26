@@ -7,14 +7,13 @@ import LazStoreDemo from '@zaidj/demos/laz-store/LazStoreDemo.tsx';
 const specimens = await getCollection('specimens');
 const specimen = specimens.find((entry) => entry.id === 'laz-store')!;
 const { Content } = await render(specimen);
-const { title, tagline, year, stack, status, specimenId, repoUrl, liveUrl, role } = specimen.data;
+const { title, tagline, year, stack, status, repoUrl, liveUrl, role } = specimen.data;
 ---
 
 <BaseLayout title={`${title} - The Lab`} description={tagline}>
 	<SpecimenLayout
 		title={title}
 		tagline={tagline}
-		specimenId={specimenId}
 		year={year}
 		status={status}
 		stack={stack}
@@ -23,9 +22,9 @@ const { title, tagline, year, stack, status, specimenId, repoUrl, liveUrl, role 
 		liveUrl={liveUrl}
 	>
 		<Fragment slot="content"><Content /></Fragment>
-		<section id="demo" class="mx-auto mt-16 max-w-4xl px-6 pb-16 sm:px-8">
-			<h2 class="font-mono text-xs uppercase tracking-widest text-muted">Live demo</h2>
-			<div class="mt-2">
+		<section id="demo" class="mt-12 scroll-mt-6" aria-labelledby="demo-title">
+			<h2 id="demo-title" class="text-2xl font-bold tracking-tight">Try the recreation</h2>
+			<div class="mt-5">
 				<LazStoreDemo client:visible />
 			</div>
 		</section>

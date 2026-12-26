@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import GridBackdrop from '@zaidj/ui/components/GridBackdrop.astro';
 import SectionHeading from '@zaidj/ui/components/SectionHeading.astro';
 import SpecimenCard from '@zaidj/ui/components/SpecimenCard.astro';
 import LabelPlate from '@zaidj/ui/components/LabelPlate.astro';
@@ -19,8 +18,6 @@ import Button from '@zaidj/ui/components/Button.astro';
 		<title>Styleguide - The Lab</title>
 	</head>
 	<body class="min-h-screen">
-		<GridBackdrop />
-
 		<main class="mx-auto max-w-4xl px-6 py-16 sm:px-8">
 			<SectionHeading kicker="ZAIDJ.TECH / DESIGN SYSTEM" title="The Lab - Styleguide" />
 			<p class="mt-4 max-w-xl font-mono text-sm text-muted">
@@ -70,7 +67,7 @@ import Button from '@zaidj/ui/components/Button.astro';
 			<section class="mt-16">
 				<SectionHeading kicker="05 / METADATA" title="Label Plate" />
 				<div class="mt-6 rounded-lg border border-border bg-paper p-6">
-					<LabelPlate id="SPEC-000" year="2026" status="in-lab" stack={['React', 'Node']} />
+					<LabelPlate year="2026" status="in-lab" stack={['React', 'Node']} />
 				</div>
 			</section>
 
@@ -79,43 +76,28 @@ import Button from '@zaidj/ui/components/Button.astro';
 				<SectionHeading kicker="06 / CORE MOTIF" title="Specimen Card" />
 				<div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
 					<SpecimenCard
-						id="SPEC-001"
-						year="2026"
 						status="shipped"
 						stack={['Flutter', 'Supabase']}
 						title="Specimen Alpha"
 						description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 					/>
 					<SpecimenCard
-						id="SPEC-002"
-						year="2026"
 						status="in-lab"
 						stack={['TypeScript', 'React']}
 						title="Specimen Beta"
 						description="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
 					>
-						<div slot="demo" class="flex h-full min-h-24 items-center justify-center font-mono text-xs uppercase tracking-widest text-ink/40">
+						<div slot="demo" class="flex h-full min-h-24 items-center justify-center font-mono text-xs uppercase tracking-widest text-muted">
 							interactive demo slot
 						</div>
 					</SpecimenCard>
 					<SpecimenCard
-						id="SPEC-003"
-						year="2025"
 						status="shipped"
 						stack={['Kotlin', 'Jetpack Compose', 'Firebase']}
 						title="Specimen Gamma"
 						description="Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
 					/>
 				</div>
-			</section>
-
-			<!-- Grid backdrop note -->
-			<section class="mt-16">
-				<SectionHeading kicker="07 / TEXTURE" title="Grid Backdrop" />
-				<p class="mt-4 font-mono text-sm text-muted">
-					Applied globally as a fixed background layer behind this entire page: see the faint
-					graph-paper grid.
-				</p>
 			</section>
 		</main>
 	</body>

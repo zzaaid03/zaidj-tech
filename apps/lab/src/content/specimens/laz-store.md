@@ -1,7 +1,7 @@
 ---
 specimenId: "SPEC-003"
 title: "LAZ Store"
-tagline: "Tesla aftermarket parts, from a shop I actually ran to an Android app."
+tagline: "An Android app for the Tesla aftermarket parts shop I ran in Jordan."
 year: 2026
 stack: ["Kotlin", "Jetpack Compose", "Firebase", "AI"]
 status: "shipped"
@@ -11,12 +11,12 @@ role: "Built the Android app in Kotlin/Jetpack Compose and integrated the AI par
 order: 3
 ---
 
-LAZ Store is not a portfolio exercise. LAZ was my online car parts business in Jordan, and this app is that business rebuilt as software: a bilingual Android storefront with three separate role-based interfaces, one for customers, one for employees, one for admins.
+LAZ was my online car parts business in Jordan. This app is the shop as software, with separate screens for customers, employees and admins.
 
-The part I care about is identification. A customer photographs a part they cannot name, the app sends the image to Claude or GPT-4 through OpenRouter, and gets back likely matches, compatibility, and pricing, then answers follow-up questions in a chat.
+A customer can photograph a part they can't name. The app sends the photo to Claude or GPT-4 through OpenRouter and shows likely matches, compatibility and prices. The customer can then ask follow-up questions in a chat.
 
-The useful decision there was not which model to call. It was what the AI was for. When someone asked for a part I did not stock, the chat turned it into a potential order on my admin screen, with their photos attached, so I could price it and source it. The app was telling me what to stock next.
+If someone asked for a part I didn't stock, the chat created a possible order on my admin screen with their photos attached. I could price it, find it, and see what to stock next.
 
-Everything behind the storefront is there too: inventory, order processing, returns, and sales analytics, with the cart syncing across devices in real time through Firebase. The whole app runs in Arabic and English, which the Jordanian market needs.
+The app also covers inventory, orders, returns and sales analytics. The cart syncs across devices through Firebase, and everything works in Arabic and English.
 
-Because it is a native Android app it cannot run in a browser. The demo below is an honest recreation of the identification flow, rebuilt in React from the real screens, not the app itself.
+It's a native Android app, so it can't run in a browser. The demo above is a React version of the part identification screens, rebuilt from the original app.

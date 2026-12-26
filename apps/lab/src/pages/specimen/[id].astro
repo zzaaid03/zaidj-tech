@@ -16,14 +16,13 @@ export async function getStaticPaths() {
 
 const { specimen } = Astro.props;
 const { Content } = await render(specimen);
-const { title, tagline, year, stack, status, specimenId, repoUrl, liveUrl, role } = specimen.data;
+const { title, tagline, year, stack, status, repoUrl, liveUrl, role } = specimen.data;
 ---
 
 <BaseLayout title={`${title} - The Lab`} description={tagline}>
 	<SpecimenLayout
 		title={title}
 		tagline={tagline}
-		specimenId={specimenId}
 		year={year}
 		status={status}
 		stack={stack}
@@ -32,12 +31,5 @@ const { title, tagline, year, stack, status, specimenId, repoUrl, liveUrl, role 
 		liveUrl={liveUrl}
 	>
 		<Fragment slot="content"><Content /></Fragment>
-		<section id="demo" class="mx-auto mt-16 max-w-3xl px-6 pb-16 sm:px-8">
-			<div class="rounded-lg border border-dashed border-border p-8">
-				<p class="font-mono text-xs uppercase tracking-widest text-muted">
-					No live demo yet. The write-up above covers how it works.
-				</p>
-			</div>
-		</section>
 	</SpecimenLayout>
 </BaseLayout>

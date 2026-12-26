@@ -164,7 +164,7 @@ export default function UniPlanDemo() {
               );
             })}
             {courses.length === 0 && (
-              <li className="rounded-md border border-dashed border-border-paper p-4 text-center font-mono text-xs uppercase tracking-widest text-ink/40">
+              <li className="rounded-md border border-dashed border-border-paper p-4 text-center font-mono text-xs uppercase tracking-widest text-muted">
                 No courses. Add one below.
               </li>
             )}
@@ -280,7 +280,7 @@ export default function UniPlanDemo() {
             <div className="flex items-center gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-ink outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-on-accent outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Add course
               </button>

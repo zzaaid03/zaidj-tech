@@ -4,170 +4,67 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '@zaidj/ui/components/SectionHeading.astro';
 import SpecimenCard from '@zaidj/ui/components/SpecimenCard.astro';
 import SpecimenPreview from '@zaidj/ui/components/SpecimenPreview.astro';
-import CourseCard from '@zaidj/ui/components/CourseCard.astro';
 import { hasWiredDemo } from '../lib/demos';
 
-const specimens = await getCollection('specimens');
-const bySortOrder = (a: (typeof specimens)[number], b: (typeof specimens)[number]) =>
-  a.data.order - b.data.order;
+const specimens = (await getCollection('specimens')).sort((a, b) => a.data.order - b.data.order);
+const projects = specimens.filter((s) => s.data.status !== 'course');
+const courses = specimens.filter((s) => s.data.status === 'course');
 
-const featured = specimens.filter((s) => s.data.status === 'shipped').sort(bySortOrder);
-const inTheLab = specimens.filter((s) => s.data.status === 'in-lab').sort(bySortOrder);
-const pending = specimens.filter((s) => s.data.status === 'pending').sort(bySortOrder);
-const courses = specimens.filter((s) => s.data.status === 'course').sort(bySortOrder);
+function cta(specimen: (typeof specimens)[number]) {
+	if (!hasWiredDemo(specimen.id)) return 'Read how it works';
+	return specimen.data.demoType === 'recreation' ? 'Try the recreation' : 'Try the demo';
+}
 ---
 
 <BaseLayout
 	title="The Lab - Zaid Jarrar"
-	description="I ship complete products, end to end. A living lab of playable specimens: mobile, AI, and full-stack builds you can poke at."
+	description="Five projects by Zaid Jarrar, most with a demo you can try in the browser: mobile, AI and full-stack."
 >
-	<div class="mx-auto max-w-4xl px-6 py-16 sm:px-8">
-		<!-- Hero -->
+	<div class="mx-auto max-w-5xl px-5 pt-6 sm:px-8 sm:pt-12">
 		<section>
-			<p class="font-mono text-xs uppercase tracking-widest text-muted">ZAIDJ.TECH / THE LAB</p>
-			<h1 class="mt-2 font-sans text-4xl font-semibold text-paper sm:text-5xl">The Lab</h1>
-			<p class="mt-4 max-w-xl font-sans text-xl font-medium text-paper">
-				I ship complete products, end to end.
-			</p>
-			<p class="mt-4 max-w-xl text-sm text-muted">
-				This is a workbench, not a gallery: every specimen below is a real, running build you
-				can poke at, warts and all.
+			<h1 class="text-7xl leading-[0.9] font-bold tracking-tighter sm:text-9xl">The Lab</h1>
+			<p class="mt-6 max-w-xl text-xl leading-snug">
+				Five things I built. Four have a demo you can try right here, no sign-up.
 			</p>
 		</section>
 
-		<!-- Featured -->
+		<section class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Projects">
+			{
+				projects.map((specimen, i) => (
+					<SpecimenCard
+						status={specimen.data.status as 'shipped' | 'in-lab' | 'pending'}
+						stack={specimen.data.stack}
+						title={specimen.data.title}
+						description={specimen.data.tagline}
+						href={`/specimen/${specimen.id}/`}
+						cta={cta(specimen)}
+						wide={i === 0}
+					>
+						<SpecimenPreview slot="demo" specimenId={specimen.id} />
+					</SpecimenCard>
+				))
+			}
+		</section>
+
 		<section class="mt-20">
-			<SectionHeading kicker="01 / FEATURED" title="Shipped specimens" />
-			<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+			<SectionHeading title="Coursework" />
+			<p class="mt-3 text-muted">University projects. The code and README are on GitHub.</p>
+			<ul class="mt-6 border-t border-border">
 				{
-					featured.map((specimen) => (
-						<SpecimenCard
-							id={specimen.data.specimenId}
-							year={specimen.data.year}
-							status={specimen.data.status}
-							stack={specimen.data.stack}
-							title={specimen.data.title}
-							description={specimen.data.tagline}
-							href={`/specimen/${specimen.id}`}
-							linkLabel={`${specimen.data.title} - view case study`}
-						>
-							<SpecimenPreview
-								slot="demo"
-								specimenId={specimen.id}
-								label={!hasWiredDemo(specimen.id)
-									? 'Case study and source'
-									: specimen.data.demoType === 'recreation'
-										? 'Interactive recreation inside'
-										: 'Playable demo inside'}
-							/>
-						</SpecimenCard>
-					))
-				}
-			</div>
-		</section>
-
-		<!-- In the Lab -->
-		<section class="mt-20">
-			<SectionHeading kicker="02 / IN PROGRESS" title="In the Lab" />
-			<p class="mt-4 max-w-xl text-sm text-muted">
-				Active, unfinished work (kept visible on purpose). This is what building in the open
-				looks like, not a gap to apologize for.
-			</p>
-			<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-				{
-					inTheLab.map((specimen) => (
-						<SpecimenCard
-							id={specimen.data.specimenId}
-							year={specimen.data.year}
-							status={specimen.data.status}
-							stack={specimen.data.stack}
-							title={specimen.data.title}
-							description={specimen.data.tagline}
-							href={`/specimen/${specimen.id}`}
-							linkLabel={`${specimen.data.title} - view case study`}
-						>
-							<SpecimenPreview
-								slot="demo"
-								specimenId={specimen.id}
-								label={!hasWiredDemo(specimen.id)
-									? 'Case study and source'
-									: specimen.data.demoType === 'recreation'
-										? 'Interactive recreation inside'
-										: 'Playable demo inside'}
-							/>
-						</SpecimenCard>
-					))
-				}
-			</div>
-		</section>
-
-		<!-- Pending -->
-		{
-			pending.length > 0 && (
-				<section class="mt-20">
-					<SectionHeading kicker="03 / PENDING" title="Pending" />
-					<p class="mt-4 max-w-xl text-sm text-muted">
-						Finished on my side. What is not live is an external dependency, not a gap in the work.
-					</p>
-					<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-						{pending.map((specimen) => (
-							<SpecimenCard
-								id={specimen.data.specimenId}
-								year={specimen.data.year}
-								status={specimen.data.status}
-								stack={specimen.data.stack}
-								title={specimen.data.title}
-								description={specimen.data.tagline}
-								href={`/specimen/${specimen.id}`}
-								linkLabel={`${specimen.data.title} - view case study`}
+					courses.map(({ data }) => (
+						<li class="border-b border-border">
+							<a
+								href={data.repoUrl}
+								class="group grid gap-x-6 gap-y-0.5 py-4 sm:grid-cols-[12rem_1fr_auto] sm:items-baseline"
 							>
-								<SpecimenPreview
-									slot="demo"
-									specimenId={specimen.id}
-									label={!hasWiredDemo(specimen.id)
-										? 'Case study and source'
-										: specimen.data.demoType === 'recreation'
-											? 'Interactive recreation inside'
-											: 'Playable demo inside'}
-								/>
-							</SpecimenCard>
-						))}
-					</div>
-				</section>
-			)
-		}
-
-		<!-- Coursework -->
-		{
-			courses.length > 0 && (
-				<section class="mt-20">
-					<SectionHeading kicker="04 / COURSEWORK" title="Course projects" />
-					<p class="mt-4 max-w-xl text-sm text-muted">
-						University coursework. No demos here, the README on each repo tells the story.
-					</p>
-					<div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-						{courses.map((specimen) => (
-							<CourseCard
-								id={specimen.data.specimenId}
-								year={specimen.data.year}
-								stack={specimen.data.stack}
-								title={specimen.data.title}
-								description={specimen.data.tagline}
-								repoUrl={specimen.data.repoUrl}
-							/>
-						))}
-					</div>
-				</section>
-			)
-		}
-
-		<!-- Footer -->
-		<footer class="mt-24 flex flex-col gap-2 border-t border-border pt-8 font-mono text-xs text-muted">
-			<div class="flex flex-wrap gap-x-6 gap-y-2">
-				<a class="hover:text-accent" href="https://github.com/zzaaid03">github.com/zzaaid03</a>
-				<a class="hover:text-accent" href="mailto:jarrarzaid3@gmail.com">jarrarzaid3@gmail.com</a>
-				<a class="hover:text-accent" href="https://zaidj.tech">zaidj.tech</a>
-			</div>
-		</footer>
+								<strong class="group-hover:underline group-hover:underline-offset-4">{data.title}</strong>
+								<span class="text-muted">{data.tagline}</span>
+								<span class="text-sm text-muted">{data.stack.join(', ')}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
 	</div>
 </BaseLayout>

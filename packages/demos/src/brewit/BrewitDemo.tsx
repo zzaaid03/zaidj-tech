@@ -207,7 +207,7 @@ export default function BrewitDemo() {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-ink outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 font-sans text-sm font-medium text-on-accent outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Download recipe
               </button>
@@ -216,9 +216,8 @@ export default function BrewitDemo() {
         </section>
 
         <p className="font-mono text-xs text-ink/70">
-          Honest note: this is the real engine from Brewit running in your browser. Origin is
-          recorded as a note and deliberately changes no numbers. The export file does not import
-          cleanly into Bean Conqueror yet, and that one is still on the list.
+          This demo runs the real Brewit engine in your browser. Origin only appears as a note and
+          changes no numbers. The exported file does not import into Bean Conqueror yet.
         </p>
       </div>
 
@@ -258,7 +257,7 @@ export default function BrewitDemo() {
               <button
                 type="button"
                 onClick={() => setShowTimer(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-3 py-1.5 font-sans text-sm font-medium text-ink outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-3 py-1.5 font-sans text-sm font-medium text-on-accent outline-none transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Start brew
               </button>
@@ -320,7 +319,7 @@ export default function BrewitDemo() {
                 <button
                   type="button"
                   onClick={() => handleDialIn(issue)}
-                  className="shrink-0 rounded-sm border border-border-paper px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-ink outline-none transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="shrink-0 rounded-sm border border-border-paper px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-ink outline-none transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Got this
                 </button>

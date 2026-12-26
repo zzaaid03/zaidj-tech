@@ -1,6 +1,6 @@
 ---
 export interface Props {
-  kicker: string;
+  kicker?: string;
   title: string;
 }
 
@@ -8,6 +8,6 @@ const { kicker, title } = Astro.props;
 ---
 
 <div>
-  <p class="font-mono text-xs uppercase tracking-widest text-muted">{kicker}</p>
-  <h2 class="mt-2 font-sans text-3xl font-semibold text-paper">{title}</h2>
+  {kicker && <p class="font-medium text-muted">{kicker}</p>}
+  <h2 class="mt-1 text-3xl font-bold tracking-tight sm:text-5xl">{title}</h2>
 </div>

@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import GridBackdrop from '@zaidj/ui/components/GridBackdrop.astro';
 
 export interface Props {
   title: string;
@@ -24,13 +23,34 @@ const websiteJsonLd = {
 };
 ---
 
-<html lang="en">
+<html lang="en" data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- Before first paint, so the page never flashes the wrong theme. -->
+		<script is:inline>
+			(function () {
+				var root = document.documentElement;
+				var system = matchMedia('(prefers-color-scheme: dark)');
+				var saved = null;
+				try { saved = localStorage.getItem('theme'); } catch (err) { /* storage blocked */ }
+				if (saved !== 'dark' && saved !== 'light') saved = null;
+				function apply() {
+					root.dataset.theme = saved || (system.matches ? 'dark' : 'light');
+				}
+				window.toggleTheme = function () {
+					saved = root.dataset.theme === 'dark' ? 'light' : 'dark';
+					try { localStorage.setItem('theme', saved); } catch (err) { /* choice just won't persist */ }
+					apply();
+				};
+				system.addEventListener('change', apply);
+				apply();
+			})();
+		</script>
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
@@ -45,15 +65,60 @@ const websiteJsonLd = {
 	<body class="min-h-screen">
 		<a
 			href="#content"
-			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-paper focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-ink focus:outline-2 focus:outline-accent"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-on-accent focus:outline-2 focus:outline-accent"
 		>
 			Skip to content
 		</a>
 
-		<GridBackdrop />
+		<header class="mx-auto flex max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
+			<a
+				href="/"
+				aria-label="The Lab, home"
+				class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent font-bold text-on-accent"
+			>
+				ZJ
+			</a>
+			<div class="flex gap-2">
+				<a
+					href="https://www.zaidj.tech/"
+					class="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-edge bg-paper px-5 font-semibold hover:border-accent"
+				>
+					Portfolio
+				</a>
+				<button
+					type="button"
+					id="theme-toggle"
+					aria-label="Dark mode"
+					aria-pressed="false"
+					class="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-edge bg-paper hover:border-accent"
+				>
+					<svg viewBox="0 0 24 24" class="h-6 w-6 fill-none stroke-current" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+						<path d="M12 3a7 7 0 009 9 9 9 0 11-9-9z"></path>
+					</svg>
+				</button>
+			</div>
+		</header>
 
 		<main id="content">
 			<slot />
 		</main>
+
+		<footer class="mx-auto mt-20 max-w-5xl px-5 pb-12 sm:px-8">
+			<div class="flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-8 text-muted [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-ink">
+				<a href="https://www.zaidj.tech/">Portfolio</a>
+				<a href="https://github.com/zzaaid03">GitHub</a>
+				<a href="https://www.linkedin.com/in/zaidjarrar/">LinkedIn</a>
+				<a href="mailto:jarrarzaid3@gmail.com">Email</a>
+			</div>
+		</footer>
+
+		<script>
+			const toggle = document.getElementById('theme-toggle');
+			const root = document.documentElement;
+			const sync = () => toggle?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+			toggle?.addEventListener('click', () => (window as unknown as { toggleTheme(): void }).toggleTheme());
+			new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+			sync();
+		</script>
 	</body>
 </html>

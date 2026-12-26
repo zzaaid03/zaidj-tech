@@ -1,14 +1,23 @@
 @import 'tailwindcss';
 @source '../../../../packages/ui/src';
+@source '../../../../packages/demos/src';
 @import '@zaidj/ui/tokens.css';
 
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
   body {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-family: var(--font-sans);
   }
 
@@ -22,4 +31,47 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Markdown write-ups on the project pages. */
+.write-up {
+  max-width: 68ch;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.write-up > * + * {
+  margin-top: 1rem;
+}
+
+.write-up h2 {
+  margin-top: 2.5rem;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.write-up strong {
+  color: var(--color-ink);
+}
+
+.write-up code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.35rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.write-up ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.write-up li + li {
+  margin-top: 0.6rem;
 }
